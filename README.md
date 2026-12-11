@@ -69,7 +69,7 @@ ByteCheck is **not** a noisy stylistic linter or a cloud SAST that uploads your 
 ### Option 1: Windows Drag-and-Drop (Zero Python / Zero Git)
 1. Click the green **`<> Code`** button → **Download ZIP** → **Extract All**.
 2. Open the **`scripts`** folder.
-3. Drag any project folder onto **`ByteCheck-Scanner.bat`** and press `Enter` *(or double-click **`Install-ByteCheck.bat`** to add a Desktop shortcut & CLI `PATH`)*.
+3. Drag any project folder onto **`ByteCheck-Scanner.bat`** and press `Enter` *(or double-click **`Install-ByteCheck.bat`** to add a Desktop shortcut & CLI `PATH`; on **macOS**, double-click **`scripts/ByteCheck-Scanner.command`**)*.
 4. Your mobile-responsive HTML report opens automatically in your browser.
 
 ### Option 2: Python CLI (Windows / macOS / Linux)
