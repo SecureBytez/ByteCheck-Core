@@ -1,0 +1,10 @@
+[
+  {
+    "id": "HEALTH-HIPAA-101",
+    "category": "Unencrypted Protected Health Information (PHI) Logging",
+    "severity": "CRITICAL",
+    "pattern": "(console\\.(log|info|debug)|print)\\s*\\(.*\\b(patient_name|diagnosis|prescription|mrn_number|icd10|medical_history|clinical_note|ehr_record|lab_result)\\b",
+    "remediation": "HIPAA Privacy Rule Violation: Logging identifiable medical conditions, MRNs, or patient names to plaintext logs constitutes an unencrypted data breach.",
+    "contributor": "@SecureBytez"
+  }
+]

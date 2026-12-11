@@ -1,0 +1,18 @@
+[
+  {
+    "id": "CAMPUS-LAB-001",
+    "category": "Unauthenticated Student Research Lab Access Key",
+    "severity": "CRITICAL",
+    "pattern": "\\b(laser_cutter_pin|biolab_keypad|refrigeration_alarm_code|lab_door_override)\\s*[:=]\\s*['\"][0-9a-zA-Z_-]{4,20}['\"]",
+    "remediation": "Campus Lab Safety Violation: Physical laboratory access codes, keypad PINs, or environmental override secrets must never be committed to repository code. Manage via institutional physical access control systems (PACS).",
+    "contributor": "@University-IT-Dean"
+  },
+  {
+    "id": "CAMPUS-DEPT-002",
+    "category": "Exposed Departmental Faculty P-Card Expense Receipt",
+    "severity": "HIGH",
+    "pattern": "\\b(p_card|pcard_number|procard_last4|faculty_grant_fund)\\s*[:=]\\s*['\"][0-9-]{4,20}['\"]",
+    "remediation": "University Financial Compliance: Departmental Purchasing Cards (P-Cards) and faculty grant fund numbers must not be hardcoded into internal department tools. Route all expenses through Workday/Concur.",
+    "contributor": "@HigherEd-Comptroller"
+  }
+]

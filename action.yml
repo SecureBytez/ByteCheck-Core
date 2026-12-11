@@ -1,0 +1,109 @@
+name: "ByteCheck AI Code Intake Gate"
+description: "Deterministic, sub-second (0.3s) statutory security gate & compliance notary for AI-generated code."
+author: "SecureBytez"
+
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  path:
+    description: "Target directory to audit (default: repository root)"
+    required: false
+    default: "."
+  policy:
+    description: "Compliance policy profile ('auto', 'higher_ed', 'k12', 'corp', 'healthcare', 'general')"
+    required: false
+    default: "auto"
+  data-tier:
+    description: "Universal Data Impact Tier ('public', 'internal', 'confidential', 'restricted')"
+    required: false
+    default: ""
+  strict:
+    description: "Enforce zero-tolerance strict mode (fails on ANY findings or user overrides)"
+    required: false
+    default: "true"
+  custom-rules:
+    description: "Path to institutional custom rule JSON pack(s)"
+    required: false
+    default: ""
+  prompt-remediation:
+    description: "Output copy-paste prompt fixes for non-technical vibecoders in PR comments"
+    required: false
+    default: "true"
+  portal-url:
+    description: "Optional ByteCheck Appliance URL to forward cold escrow bundles (e.g. https://intake.corp.internal)"
+    required: false
+    default: ""
+  portal-token:
+    description: "Bearer token for automated institutional appliance intake"
+    required: false
+    default: ""
+
+outputs:
+  verdict:
+    description: "Audit intake verdict: 'APPROVED' or 'REJECTED'"
+    value: ${{ steps.run-bytecheck.outputs.verdict }}
+  audit-hash:
+    description: "Deterministic SHA-256 tree audit hash"
+    value: ${{ steps.run-bytecheck.outputs.audit-hash }}
+  findings-count:
+    description: "Total number of policy/security violations detected"
+    value: ${{ steps.run-bytecheck.outputs.findings-count }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.11"
+
+    - name: Run ByteCheck Headless Intake Gate
+      id: run-bytecheck
+      shell: bash
+      run: |
+        CMD="python ${{ github.action_path }}/scripts/bytecheck.py ${{ inputs.path }} --json"
+        
+        if [ "${{ inputs.policy }}" != "auto" ]; then
+          CMD="$CMD --policy ${{ inputs.policy }}"
+        fi
+
+        if [ -n "${{ inputs.data-tier }}" ]; then
+          CMD="$CMD --data-tier ${{ inputs.data-tier }}"
+        fi
+
+        if [ "${{ inputs.strict }}" = "true" ]; then
+          CMD="$CMD --strict"
+        fi
+
+        if [ -n "${{ inputs.custom-rules }}" ]; then
+          CMD="$CMD --custom-rules ${{ inputs.custom-rules }}"
+        fi
+
+        echo "Executing ByteCheck Headless Engine..."
+        set +e
+        JSON_OUTPUT=$($CMD)
+        EXIT_CODE=$?
+        set -e
+
+        # Parse outputs
+        VERDICT=$(echo "$JSON_OUTPUT" | python -c "import sys, json; data=json.load(sys.stdin); print(data.get('verdict', 'REJECTED'))")
+        HASH=$(echo "$JSON_OUTPUT" | python -c "import sys, json; data=json.load(sys.stdin); print(data.get('audit_hash', 'UNKNOWN'))")
+        COUNT=$(echo "$JSON_OUTPUT" | python -c "import sys, json; data=json.load(sys.stdin); print(data.get('findings_count', 0))")
+
+        echo "verdict=$VERDICT" >> $GITHUB_OUTPUT
+        echo "audit-hash=$HASH" >> $GITHUB_OUTPUT
+        echo "findings-count=$COUNT" >> $GITHUB_OUTPUT
+
+        echo "========================================================================"
+        echo " 🛡️ ByteCheck GitHub Action Verdict: $VERDICT (Findings: $COUNT | Hash: SHA256-$HASH)"
+        echo "========================================================================"
+
+        # Pretty print report to GitHub Job Summary
+        python ${{ github.action_path }}/scripts/bytecheck.py ${{ inputs.path }} $([ "${{ inputs.strict }}" = "true" ] && echo "--strict") $([ "${{ inputs.prompt-remediation }}" = "true" ] && echo "--prompt-remediation")
+
+        if [ $EXIT_CODE -ne 0 ]; then
+          echo "❌ ByteCheck Gate: Quarantined build. Merge blocked due to statutory/security violations."
+          exit $EXIT_CODE
+        fi

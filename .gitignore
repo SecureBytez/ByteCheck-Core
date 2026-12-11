@@ -1,0 +1,50 @@
+# ByteCheck Repository .gitignore
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+
+# Environment and sensitive keys
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Test and coverage artifacts
+.coverage
+htmlcov/
+.pytest_cache/
+build/
+dist/
+*.spec
+*.exe
+
+# OS and Editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# Local Intake Portal Storage & Ledger
+portal/seal_ledger.sqlite3
+portal/storage/
+
+# Private and Custom Organization Rule Sets & Data
+rules/custom/
+rules/*mrcntl*
+*mrcntl*
+
+# Offline OSV vulnerability dump (synced locally/by enterprise cron via scripts/sync_osv.py)
+assets/osv_offline.json
+
+# Exclude internal markdown docs (keep README.md for GitHub landing page)
+*.md
+!README.md
+assets/osv_offline.sqlite3

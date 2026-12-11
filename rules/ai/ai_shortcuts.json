@@ -1,0 +1,30 @@
+[
+  {
+    "id": "AI-001",
+    "category": "AI Shortcut: Unfinished Placeholder / Stub (TODO / FIXME / NotImplementedError)",
+    "severity": "MEDIUM",
+    "pattern": "(//\\s*(TODO|FIXME)\\b|#\\s*(TODO|FIXME)\\b|raise\\s+NotImplementedError)",
+    "remediation": "AI models often leave stubbed logic or TODOs. Implement the full logic before deploying."
+  },
+  {
+    "id": "AI-002",
+    "category": "AI Shortcut: Silent Failure (Empty catch / except: pass)",
+    "severity": "HIGH",
+    "pattern": "(catch\\s*\\([^)]*\\)\\s*\\{\\s*\\}|except\\s*:\\s*pass\\b)",
+    "remediation": "Silent exception swallowing hides crashes and security failures. Log sanitized context and return a proper error state."
+  },
+  {
+    "id": "AI-003",
+    "category": "AI Shortcut: Disabled TLS/SSL Certificate Verification",
+    "severity": "CRITICAL",
+    "pattern": "(verify\\s*=\\s*False|NODE_TLS_REJECT_UNAUTHORIZED\\s*=\\s*['\"]0['\"]|rejectUnauthorized\\s*:\\s*false)",
+    "remediation": "Disabling TLS certificate verification exposes all traffic to Man-in-the-Middle (MitM) attacks. Remove this bypass and use valid certificates."
+  },
+  {
+    "id": "AI-004",
+    "category": "AI Shortcut: Hardcoded Localhost / Loopback URL",
+    "severity": "MEDIUM",
+    "pattern": "['\"]https?://(localhost|127\\.0\\.0\\.1)(:\\d+)?",
+    "remediation": "Hardcoded localhost URLs break in production. Read base URLs from environment variables with safe fallbacks."
+  }
+]

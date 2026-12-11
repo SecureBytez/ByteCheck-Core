@@ -1,0 +1,16 @@
+[
+  {
+    "id": "FIN-001",
+    "category": "Unmasked Bank Account / Routing Number Pattern",
+    "severity": "CRITICAL",
+    "pattern": "\\b(account_number|routing_number|iban|swift_bic)\\b",
+    "remediation": "Financial services compliance violation: Raw banking routing or account identifiers detected without PCI/tokenization masking."
+  },
+  {
+    "id": "LEGAL-001",
+    "category": "Unchecked Attorney-Client Privileged Export",
+    "severity": "HIGH",
+    "pattern": "\\b(privileged_work_product|attorney_client|confidential_settlement)\\b",
+    "remediation": "Legal compliance breach: Privileged work-product keywords exposed in unencrypted application exports."
+  }
+]

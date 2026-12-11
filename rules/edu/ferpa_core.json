@@ -1,0 +1,26 @@
+[
+  {
+    "id": "EDU-FERPA-101",
+    "category": "Unmasked Student Identification Number (SSN / Student ID)",
+    "severity": "CRITICAL",
+    "pattern": "\\b(student_ssn|ssn_last4|student_national_id)\\s*[:=]\\s*['\"][0-9-]{4,11}['\"]",
+    "remediation": "FERPA Compliance Mandate: Student SSNs and national IDs must never be hardcoded or stored unencrypted in application code.",
+    "contributor": "@SecureBytez"
+  },
+  {
+    "id": "EDU-FERPA-102",
+    "category": "Disciplinary & Psychological Record Parameter Exposure",
+    "severity": "CRITICAL",
+    "pattern": "(disciplinary_record|counseling_notes|iep_accommodations|title_ix)\\b",
+    "remediation": "FERPA Sensitive Data: Disciplinary, psychological, and Title IX records require strict multi-factor role authorization and audit logging.",
+    "contributor": "@SecureBytez"
+  },
+  {
+    "id": "EDU-FERPA-103",
+    "category": "Student Marks, Grades & Transcript Logging Exposure",
+    "severity": "HIGH",
+    "pattern": "(console\\.(log|info|debug)|print)\\s*\\(.*\\b(student_marks|student_grades|final_marks|transcript|report_card|gpa)\\b",
+    "remediation": "FERPA Privacy Mandate: Do not log student marks, grades, GPAs, or transcripts in plaintext console/application logs.",
+    "contributor": "@SecureBytez"
+  }
+]

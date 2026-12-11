@@ -1,0 +1,37 @@
+[
+  {
+    "id": "LLM-001",
+    "category": "Direct Prompt Injection / Missing Input Delimiters (OWASP LLM01)",
+    "severity": "HIGH",
+    "pattern": "(\\b(?:messages|prompt|chatCompletion)\\s*:\\s*\\[?[^]]*(?:`|f['\"])[^`'\"]*\\$\\{?(?:req\\.(?:body|query)|input|user_prompt)[^`'\"]*\\}?[^`'\"]*(?:`|['\"]))",
+    "remediation": "Prompt Injection Risk (OWASP LLM01): User input is directly interpolated into system instructions or prompt templates without boundary tags or role separation. Separate system directives from untrusted user inputs using formal role arrays ({role: 'user', content: ...}) and boundary delimiters."
+  },
+  {
+    "id": "LLM-005",
+    "category": "Unsanitized LLM Output Execution / Output Injection (OWASP LLM05)",
+    "severity": "CRITICAL",
+    "pattern": "(\\b(?:eval|exec|new\\s+Function|dangerouslySetInnerHTML\\s*=\\s*\\{\\s*\\{\\s*__html\\s*:\\s*|document\\.write)\\s*\\(\\s*(?:[a-zA-Z0-9_]*(?:response|completion|llmOutput|aiMessage|content|result)|res\\.(?:text|content)))",
+    "remediation": "Improper Output Handling (OWASP LLM05): Model outputs or AI completions are piped directly into code execution sinks (eval, exec, new Function) or unescaped HTML sinks (dangerouslySetInnerHTML). Treat all LLM outputs as untrusted user input; sanitize with DOMPurify and parse via structured JSON schemas."
+  },
+  {
+    "id": "LLM-006",
+    "category": "Unbounded Tool-Calling / Excessive Agency Shell Execution (OWASP LLM06)",
+    "severity": "CRITICAL",
+    "pattern": "(\\b(?:child_process\\.(?:exec|spawn|execSync)|subprocess\\.(?:run|Popen|call)|os\\.system)\\s*\\(\\s*(?:tool_call|function_call|action|tool_args|args\\[['\"]command['\"]\\]))",
+    "remediation": "Excessive Agency / Dangerous Tool Execution (OWASP LLM06): Autonomous LLM tool-calling invokes system shell or command execution with unvalidated arguments. Autonomous agent loops must strictly constrain tool boundaries, whitelist commands, and require human-in-the-loop confirmation before running system mutations."
+  },
+  {
+    "id": "LLM-007",
+    "category": "Unprotected System Prompt Endpoint / Prompt Exfiltration (OWASP LLM07)",
+    "severity": "HIGH",
+    "pattern": "(\\b(?:app|router)\\.(?:get|post)\\s*\\(['\"][^'\"]*(?:prompt|system-prompt|instructions)['\"]\\s*,\\s*(?!.*(?:auth|verify|session|jwt|requireAuth)).*(?:res\\.(?:send|json)\\s*\\(\\s*(?:SYSTEM_PROMPT|system_prompt|instructions)))",
+    "remediation": "System Prompt Leakage (OWASP LLM07): System prompts containing proprietary business logic, safety constraints, or internal IP are returned directly over unauthenticated HTTP endpoints. Protect internal prompt templates behind authenticated role-based endpoints."
+  },
+  {
+    "id": "LLM-008",
+    "category": "Multi-Tenant Vector Embedding Bleed / Unbounded Vector Search (OWASP LLM08)",
+    "severity": "CRITICAL",
+    "pattern": "(\\b(?:index|collection|pinecone|chroma|vectorStore)\\.(?:query|search|similarity_search|query_points)\\s*\\((?![^)]*(?:filter|tenant_id|org_id|namespace|organization_id|user_id)))",
+    "remediation": "Vector & Embedding Weakness (OWASP LLM08): Vector similarity query executed without namespace or tenant filtering (missing tenant_id, org_id, or namespace filter). In multi-tenant applications, unbounded vector searches result in catastrophic cross-tenant data bleed in RAG pipelines."
+  }
+]

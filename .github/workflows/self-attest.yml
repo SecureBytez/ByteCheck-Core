@@ -1,0 +1,60 @@
+name: ByteCheck Self-Attestation & Dogfooding CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  dogfood-audit:
+    name: Verify Zero-Tolerance Self-Compliance
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Attestation PDF Dependencies
+        run: |
+          pip install reportlab
+
+      - name: "Unit Tests: Living Rules Regression Suite"
+        run: |
+          python -m unittest discover tests -v
+
+      - name: "Self-Audit: ByteCheck Pro Developer Scanner"
+        run: |
+          python scripts/bytecheck_pro.py scripts/
+
+      - name: "Self-Audit: IT Intake Scanner (Strict Zero-Tolerance Mode)"
+        run: |
+          python scripts/bytecheck.py scripts/ --strict --report
+
+      - name: Cryptographic Manifest Verification
+        run: |
+          python scripts/bytecheck.py scripts/ --verify scripts/bytecheck_audit_report.html
+
+      - name: "Benchmark Detection: Scan Vulnerable Demo App Target"
+        run: |
+          python -c "
+          import subprocess, json
+          proc = subprocess.run(['python', 'scripts/bytecheck.py', 'examples/demo-capstone-vulnerable', '--json'], capture_output=True, text=True)
+          json_text = proc.stdout[proc.stdout.find('{'):]
+          data = json.loads(json_text)
+          count = data.get('findings_count', 0)
+          print(f'Benchmark Target Flaws Detected: {count}')
+          assert count >= 4, f'Expected at least 4 vulnerabilities, found {count}'
+          "
+
+      - name: Publish Verified Audit Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: bytecheck-self-audit-manifest
+          path: scripts/bytecheck_audit_report.html
+          retention-days: 90

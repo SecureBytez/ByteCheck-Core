@@ -1,0 +1,18 @@
+[
+  {
+    "id": "HOSP-CORONA-001",
+    "category": "Raw Emergency Department Bedside Monitor Egress",
+    "severity": "CRITICAL",
+    "pattern": "\\b(bedside_telemetry|infusion_pump_ip|vital_stream_url)\\s*[:=]\\s*['\"][^'\"]*['\"]",
+    "remediation": "Biomedical Engineering & HIPAA Safety Mandate: Clinical infusion pump IPs and telemetry streams must never be accessed by uncertified web scripts. Medical device telemetry requires isolated VLAN routing and biomedical engineering approval.",
+    "contributor": "@Hospital-Biomed-CISO"
+  },
+  {
+    "id": "HOSP-RX-002",
+    "category": "Unchecked Schedule II Controlled Substance Dispense Flag",
+    "severity": "CRITICAL",
+    "pattern": "\\b(fentanyl|oxycodone|morphine|adderall|hydrocodone)\\b.*(auto_dispense|override_pharmacist|bypass_dea)\\s*[:=]\\s*(true|1)",
+    "remediation": "DEA & State Pharmacy Board Violation: Schedule II controlled substance dispensing requires dual-pharmacist biometric authorization and 2-factor authentication. Programmatic auto-dispense flags are strictly prohibited.",
+    "contributor": "@Clinical-Pharmacy-Board"
+  }
+]

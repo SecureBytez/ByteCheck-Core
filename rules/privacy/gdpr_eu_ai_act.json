@@ -1,0 +1,23 @@
+[
+  {
+    "id": "GDPR-001",
+    "category": "GDPR Art. 32: Unencrypted EU Personal Data Transmission",
+    "severity": "CRITICAL",
+    "pattern": "http://[^\\s\"']*?(user|email|profile|gdpr|consent|personal)",
+    "remediation": "GDPR Article 32 Technical Safeguard: Transmit personal data exclusively over TLS/HTTPS."
+  },
+  {
+    "id": "GDPR-002",
+    "category": "GDPR Art. 25: Analytics / Tracking Without Consent Gate",
+    "severity": "HIGH",
+    "pattern": "(gtag\\(['\"]config['\"]|fbq\\(['\"]init['\"]|mixpanel\\.init\\()",
+    "remediation": "GDPR Article 25 Privacy by Design: Gate third-party analytics/tracking initialization behind explicit user consent."
+  },
+  {
+    "id": "EUAI-001",
+    "category": "EU AI Act Art. 50: Missing AI Interaction / Synthetic Content Disclosure",
+    "severity": "MEDIUM",
+    "pattern": "(openai\\.chat\\.completions\\.create|anthropic\\.messages\\.create|generateContent\\()",
+    "remediation": "EU AI Act Article 50 Transparency: Ensure end-users are clearly informed when interacting with an AI system or viewing AI-generated output."
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "id": "FIN-PCI-001",
+    "category": "Raw Cardholder PAN or CVV in Code or State",
+    "severity": "CRITICAL",
+    "pattern": "\\b(card_number|card_cvv|cvv2|security_code|card_exp)\\s*[:=]\\s*['\"][0-9/]{3,19}['\"]",
+    "remediation": "PCI-DSS v4.0 Requirement 3.3: Never store raw credit card numbers or CVV codes in client state or source files. Delegate to tokenized vaults (e.g., Stripe Elements).",
+    "contributor": "@SecureBytez"
+  },
+  {
+    "id": "FIN-ACH-002",
+    "category": "Unmasked Bank Routing / Account Number",
+    "severity": "HIGH",
+    "pattern": "\\b(routing_number|bank_account|aba_routing|iban|swift_bic)\\b",
+    "remediation": "Financial Services Mandate: Raw bank routing and account numbers must be masked and tokenized before persistence or API transport.",
+    "contributor": "@SecureBytez"
+  }
+]

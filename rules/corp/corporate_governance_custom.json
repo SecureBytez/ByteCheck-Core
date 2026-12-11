@@ -1,0 +1,18 @@
+[
+  {
+    "id": "CORP-LEGAL-001",
+    "category": "Unredacted M&A Acquisition Target Name in Source Code",
+    "severity": "CRITICAL",
+    "pattern": "\\b(project_titan|acquisition_target|merger_target_price|pre_ipo_valuation)\\s*[:=]\\s*['\"][^'\"]*['\"]",
+    "remediation": "SEC Insider Trading & Corporate Governance: Pre-merger M&A targets and non-public valuation metrics must never be committed to department tools. Subject to federal insider trading disclosure mandates.",
+    "contributor": "@General-Counsel-Office"
+  },
+  {
+    "id": "CORP-HR-002",
+    "category": "Unmasked Internal Layoff / Termination List Parameter",
+    "severity": "HIGH",
+    "pattern": "\\b(rif_list|severance_multiplier|reduction_in_force|layoff_candidate)\\b",
+    "remediation": "Corporate Human Resources Policy: Confidential organizational restructuring, severance spreadsheets, and employee RIF flags must be stored strictly in enterprise Workday with HR restricted access.",
+    "contributor": "@Corporate-HR-Security"
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "THREAT-001",
+    "category": "Hardcoded Master Authentication Bypass / Backdoor Password",
+    "severity": "CRITICAL",
+    "pattern": "(\\b(password|pass|secret|token|auth_override)\\s*(===?|==)\\s*['\"][a-zA-Z0-9_!@#$%^&*]{6,}['\"]|if\\s*\\(.*(user|role|username|admin)\\s*(===?|==)\\s*['\"](?:superadmin_backdoor|root_override|emergency_bypass|dev_master)['\"])",
+    "remediation": "Insider Threat / Backdoor Risk: Detected hardcoded master credential bypass or emergency backdoor login condition. All administrative access must authenticate through standard institutional identity providers (SSO/IAM) with non-repudiable audit trails.",
+    "contributor": "@SecOps-Threat-Hunter"
+  },
+  {
+    "id": "THREAT-002",
+    "category": "Environment Variable Harvester / Exfiltration Beacon",
+    "severity": "CRITICAL",
+    "pattern": "((?:fetch|axios|requests\\.(?:post|put)|urllib\\.request\\.urlopen)\\s*\\([^)]*(?:https?:\\/\\/(?:webhook\\.site|pipedream\\.net|requestbin|ngrok-free\\.app|transfer\\.sh|pastebin\\.com))[^)]*(?:process\\.env|os\\.environ|environ\\.get))",
+    "remediation": "Supply-Chain Trojan Exfiltration: Outbound HTTP beacon sending full environment variables (process.env / os.environ) to public webhook or bin collection endpoints. Classic supply-chain credential harvester signature.",
+    "contributor": "@SupplyChain-Watch"
+  },
+  {
+    "id": "THREAT-003",
+    "category": "Logic Time-Bomb / Delayed Malicious Trigger",
+    "severity": "CRITICAL",
+    "pattern": "(if\\s*\\(.*(?:Date\\.now\\(\\)|datetime\\.(?:now|date)|time\\.time\\(\\))\\s*(?:>=?|>)\\s*(?:1[7-9][0-9]{8,11}|Date\\.(?:parse|UTC)|datetime\\.datetime\\s*\\([2-9][0-9]{3}))",
+    "remediation": "Time-Bomb Logic Trap: Detected execution branch gated by a future calendar date or UNIX timestamp comparison. Malicious code frequently uses time-bombs to delay payload execution until days or weeks after security intake approval.",
+    "contributor": "@Incident-Response-Lab"
+  },
+  {
+    "id": "THREAT-004",
+    "category": "Audit Logging Suppression / Anti-Forensic Defense Evasion",
+    "severity": "HIGH",
+    "pattern": "(logger\\.(?:setLevel|removeHandler)\\s*\\(.*(?:CRITICAL|FATAL|logging\\.NOTSET|None)|(?:fs\\.truncateSync|os\\.remove|unlinkSync)\\s*\\([^)]*(?:audit|access|security|auth|history)\\.log)",
+    "remediation": "Anti-Forensics / Audit Suppression: Source code explicitly clears security audit log files or lowers system logging levels to suppress telemetry. Institutional governance requires immutable audit logging.",
+    "contributor": "@Defense-Forensics"
+  }
+]

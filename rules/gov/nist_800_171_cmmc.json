@@ -1,0 +1,23 @@
+[
+  {
+    "id": "CMMC-001",
+    "category": "NIST 800-171 3.13.11: Weak / Non-FIPS Cryptographic Hash (MD5 / SHA-1)",
+    "severity": "HIGH",
+    "pattern": "(hashlib\\.md5\\(|hashlib\\.sha1\\(|crypto\\.createHash\\(['\"](md5|sha1)['\"]\\))",
+    "remediation": "NIST SP 800-171 (3.13.11) / CMMC: Replace MD5/SHA-1 with FIPS-validated SHA-256 or SHA-512 for CUI integrity and authentication."
+  },
+  {
+    "id": "CMMC-002",
+    "category": "NIST 800-171 3.13.8: Unencrypted CUI / Controlled Data Transit",
+    "severity": "CRITICAL",
+    "pattern": "(ftp://|telnet://|http://[^\\s\"']*?(cui|itar|export|defense|classified))",
+    "remediation": "NIST SP 800-171 (3.13.8) / CMMC: Prohibit cleartext protocols (FTP/Telnet/HTTP) for Controlled Unclassified Information (CUI); enforce TLS 1.2+ or SSH."
+  },
+  {
+    "id": "CMMC-003",
+    "category": "NIST 800-171 3.5.2: Hardcoded Default / Static Device or Service Credentials",
+    "severity": "CRITICAL",
+    "pattern": "(default_password|admin_password|service_secret)\\s*=\\s*['\"][^'\"]{4,}['\"]",
+    "remediation": "NIST SP 800-171 (3.5.2) / CMMC: Remove hardcoded credentials and enforce MFA/managed secrets."
+  }
+]

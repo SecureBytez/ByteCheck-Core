@@ -1,0 +1,9 @@
+repos:
+  - repo: local
+    hooks:
+      - id: bytecheck-pro
+        name: ByteCheck Pro Pre-Commit Security Gate
+        entry: python scripts/bytecheck_pro.py .
+        language: system
+        pass_filenames: false
+        always_run: true
